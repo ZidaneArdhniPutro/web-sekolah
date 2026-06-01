@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Detail Siswa - {{ siswa.nama }}{% endblock %}
+
+{% block content %}
+    <!-- Header Halaman -->
+    <div class="border-b border-slate-200 pb-4 mb-6">
+        <h1 class="text-3xl font-bold text-slate-900">
+            Detail Informasi Siswa
+        </h1>    
+        <p class="text-sm text-slate-500 mt-1">Menampilkan data lengkap dari siswa yang bersangkutan.</p>
+    </div>
+
+    <!-- Grid Data Siswa -->
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        
+        <!-- ID Siswa -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">ID Siswa</p>
+            <p class="font-mono text-lg font-bold text-slate-700 mt-1">#{{ siswa.id }}</p>
+        </div>
+         
+        <!-- Nama -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2 lg:col-span-2">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Nama Lengkap</p>
+            <p class="font-semibold text-lg text-slate-900 mt-1">{{ siswa.nama }}</p>
+        </div>
+
+        <!-- Umur -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Umur</p>
+            <p class="font-semibold text-lg text-slate-900 mt-1">{{ siswa.umur }} Tahun</p>
+        </div>
+
+        <!-- Tanggal Lahir -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Tanggal Lahir</p>
+            <p class="font-semibold text-lg text-slate-900 mt-1">{{ siswa.tgl_lahir }}</p>
+        </div>
+
+        <!-- Nilai Akhir -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Nilai Akhir</p>
+            <p class="font-bold text-lg text-teal-600 mt-1">{{ siswa.nilai_akhir }}</p>
+        </div>
+
+        <!-- Status Kehadiran -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2 lg:col-span-3">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400 mb-2">Status Kehadiran</p>
+            {% if siswa.status_hadir %}
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    Hadir
+                </span>
+            {% else %}
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                    Absen / Tidak Hadir
+                </span>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Tombol Navigasi / Aksi -->
+    <div class="flex flex-wrap gap-3 mt-8 pt-4 border-t border-slate-100">
+        <!-- Tombol Kembali -->
+        <a href="{% url 'siswa_list' %}"
+           class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-200 transition-colors">
+            Kembali ke Daftar
+        </a>
+
+        <!-- Tombol Edit -->
+        <a href="{% url 'siswa_update' siswa.id %}" 
+           class="px-4 py-2 bg-yellow-500 text-white rounded-lg text-sm font-medium hover:bg-yellow-600 transition-colors">
+            Edit Data
+        </a>
+        
+        <!-- Tombol Hapus -->
+        <a href="{% url 'siswa_delete' siswa.id %}" 
+           class="px-4 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition-colors ml-auto">
+            Hapus Siswa
+        </a>
+    </div>
+{% endblock %}

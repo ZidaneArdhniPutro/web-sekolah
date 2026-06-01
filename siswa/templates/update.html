@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Update Data Siswa
+{% endblock %}
+
+{% block content %}
+<!-- Header Form -->
+<div class="border-b border-slate-200 pb-4 mb-6">
+    <h1 class="text-3xl font-bold text-slate-900">Form Update Data Siswa</h1>
+    <p class="text-sm text-slate-500 mt-1">Silakan perbarui data siswa di bawah ini.</p>
+</div>  
+<form method="post" class="space-y-5">
+    <!-- token keamanan anti-CSRF -->
+    {% csrf_token %}
+
+    <!-- Kolom Nama -->
+    <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+        <input type="text" name="nama" value="{{ siswa.nama }}" required
+            class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+    </div>
+
+    <!-- Grid untuk Umur dan Nilai Akhir -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Kolom Umur -->
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Umur (Tahun)</label>
+            <input type="number" name="umur" min="0" value="{{ siswa.umur }}" required
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+
+        <!-- Kolom Nilai Akhir -->
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nilai Akhir</label>
+            <input type="number" name="nilai_akhir" min="0" max="100" step="0.01" value="{{ siswa.nilai_akhir }}" required
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        </div>
+    </div>
+
+    <!-- Kolom Tanggal Lahir -->
+    <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Lahir</label>
+        <input type="date" name="tgl_lahir" value="{{ siswa.tgl_lahir }}" required
+            class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+    </div>
+
+    <!-- Kolom Status Hadir (Checkbox) -->
+    <div class="flex items-center pt-1">
+        <input type="checkbox" name="status_hadir" id="status_hadir" value="true" {% if siswa.status_hadir %}checked{% endif %}
+            class="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500">
+        <label for="status_hadir" class="ml-2 block text-sm text-slate-900 font-medium">
+            Siswa Hadir Hari Ini
+        </label>
+    </div>
+    <!-- Tombol Aksi -->
+    <div class="flex gap-3 pt-4 border-t border-slate-100 mt-6">
+        <button type="submit" class="px-5 py-2 bg-teal-600 text-white rounded-lg text-sm font-medium hover:bg-teal-700 transition-colors shadow-sm">
+            Update Data
+        </button>
+        <a href="{% url 'siswa_list' %}" class="px-5 py-2 bg-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-400 transition-colors shadow-sm">
+            Batal
+        </a>
+    </div>
+</form>
+{% endblock %}
